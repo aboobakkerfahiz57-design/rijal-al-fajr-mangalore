@@ -1,0 +1,363 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Founder Dashboard | Rijal Al-Fajr Mangalore</title>
+  <style>
+    :root {
+      --navy: #101e36;
+      --gold: #c9a45c;
+      --bg: #f4f6fa;
+      --muted: #697386;
+      --border: #e5e9f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: var(--bg);
+      color: #172033;
+    }
+    button, input { font: inherit; }
+    .hidden { display: none !important; }
+    .login-wrap {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+    }
+    .login-card {
+      background: white;
+      width: 100%;
+      max-width: 410px;
+      padding: 32px;
+      border-radius: 18px;
+      box-shadow: 0 12px 40px #17203312;
+    }
+    .brand {
+      color: var(--navy);
+      font-weight: 800;
+      letter-spacing: 1px;
+      font-size: 19px;
+    }
+    .gold { color: var(--gold); }
+    h1 { font-size: 25px; margin-bottom: 8px; }
+    .muted { color: var(--muted); line-height: 1.5; }
+    label { display: block; margin: 18px 0 7px; font-weight: 600; }
+    input {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      outline-color: var(--gold);
+    }
+    button {
+      border: 0;
+      border-radius: 9px;
+      padding: 13px 18px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .primary { background: var(--navy); color: white; width: 100%; margin-top: 20px; }
+    .primary:hover { background: #1b3155; }
+    .message { margin-top: 14px; font-size: 14px; color: #a33; line-height: 1.5; }
+    header {
+      background: var(--navy);
+      color: white;
+      padding: 19px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+    }
+    header .brand { color: white; }
+    .logout { background: white; color: var(--navy); }
+    main { max-width: 1200px; margin: auto; padding: 30px 20px; }
+    .welcome { margin-bottom: 25px; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 25px;
+    }
+    .stat, .panel {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 21px;
+    }
+    .stat p { color: var(--muted); margin: 0 0 12px; }
+    .stat strong { font-size: 30px; color: var(--navy); }
+    .panel h2 { margin-top: 0; font-size: 20px; }
+    .table-wrap { overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; min-width: 700px; }
+    th, td { text-align: left; padding: 14px 12px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-size: 13px; }
+    td { font-size: 14px; }
+    .status {
+      display: inline-block;
+      padding: 6px 10px;
+      border-radius: 20px;
+      background: #f1f2f4;
+      font-size: 12px;
+      text-transform: capitalize;
+    }
+    .pending { background: #fff4d8; color: #805a00; }
+    .approved { background: #e2f6e9; color: #176b36; }
+    .rejected { background: #fde8e8; color: #a32d2d; }
+    .refresh { background: #f0f2f6; color: var(--navy); margin-bottom: 15px; }
+    .notice { background: #fff9e9; border: 1px solid #f0dfb4; padding: 13px; border-radius: 9px; font-size: 13px; color: #76591e; margin-top: 18px; }
+    @media(max-width: 750px) {
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      header { padding: 16px; }
+      main { padding: 22px 14px; }
+      .login-card { padding: 25px; }
+    }
+    @media(max-width: 380px) {
+      .stats { grid-template-columns: 1fr 1fr; gap: 9px; }
+      .stat { padding: 14px; }
+      .stat strong { font-size: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <section id="loginSection" class="login-wrap">
+    <div class="login-card">
+      <div class="brand">RIJAL AL-FAJR <span class="gold">MANGALORE</span></div>
+      <h1 style="margin-top:30px">Founder Login</h1>
+      <p class="muted">Sign in to access the initiative administration dashboard.</p>
+
+      <form id="loginForm">
+        <label for="email">Email address</label>
+        <input id="email" type="email" autocomplete="username" required
+          placeholder="Founder email" />
+
+        <label for="password">Password</label>
+        <input id="password" type="password" autocomplete="current-password"
+          required placeholder="Your password" />
+
+        <button class="primary" id="loginButton" type="submit">Sign In</button>
+      </form>
+      <div id="loginMessage" class="message" role="alert"></div>
+    </div>
+  </section>
+
+  <section id="dashboard" class="hidden">
+    <header>
+      <div class="brand">RIJAL AL-FAJR <span class="gold">MANGALORE</span></div>
+      <button class="logout" id="logoutButton">Logout</button>
+    </header>
+
+    <main>
+      <div class="welcome">
+        <h1>Founder Dashboard</h1>
+        <p class="muted">Manage mosque applications and monitor the initiative.</p>
+        <p class="muted" id="founderEmail"></p>
+      </div>
+
+      <section class="stats">
+        <div class="stat"><p>Total Applications</p><strong id="totalCount">—</strong></div>
+        <div class="stat"><p>Pending</p><strong id="pendingCount">—</strong></div>
+        <div class="stat"><p>Approved</p><strong id="approvedCount">—</strong></div>
+        <div class="stat"><p>Rejected</p><strong id="rejectedCount">—</strong></div>
+      </section>
+
+      <section class="panel">
+        <h2>Mosque Registration Applications</h2>
+        <button class="refresh" id="refreshButton">Refresh Applications</button>
+        <p id="dataMessage" class="muted">Loading applications...</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Mosque</th>
+                <th>Area</th>
+                <th>Representative</th>
+                <th>Role</th>
+                <th>Email</th>
+                <th>Status</th>
+                <th>Submitted</th>
+              </tr>
+            </thead>
+            <tbody id="applicationRows"></tbody>
+          </table>
+        </div>
+        <div class="notice">
+          Application review actions are not enabled yet. Approval and rejection
+          will be connected through a secure server-side function.
+        </div>
+      </section>
+    </main>
+  </section>
+
+  <script type="module">
+    import { createClient } from
+      "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+
+    const SUPABASE_URL = "https://zcmrzazxawtvbhigqidw.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY =
+      "sb_publishable_qwzXFN_tCkGf7C86lXH7yA_8vCiXx9w";
+
+    const supabase = createClient(
+      SUPABASE_URL,
+      SUPABASE_PUBLISHABLE_KEY
+    );
+
+    const $ = (id) => document.getElementById(id);
+
+    function showLogin(message = "") {
+      $("loginSection").classList.remove("hidden");
+      $("dashboard").classList.add("hidden");
+      $("loginMessage").textContent = message;
+    }
+
+    function showDashboard(email) {
+      $("loginSection").classList.add("hidden");
+      $("dashboard").classList.remove("hidden");
+      $("founderEmail").textContent = "Signed in as: " + email;
+    }
+
+    $("loginForm").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      $("loginButton").disabled = true;
+      $("loginButton").textContent = "Signing in...";
+      $("loginMessage").textContent = "";
+
+      const email = $("email").value.trim();
+      const password = $("password").value;
+
+      const { data, error } = await supabase.auth.signInWithPassword({
+        email,
+        password
+      });
+
+      $("loginButton").disabled = false;
+      $("loginButton").textContent = "Sign In";
+
+      if (error) {
+        showLogin(error.message);
+        return;
+      }
+
+      await verifyFounder(data.user);
+    });
+
+    async function verifyFounder(user) {
+      if (!user) {
+        showLogin("Please sign in.");
+        return;
+      }
+
+      const { data, error } = await supabase
+        .from("platform_admins")
+        .select("user_id")
+        .eq("user_id", user.id)
+        .maybeSingle();
+
+      if (error) {
+        await supabase.auth.signOut();
+        showLogin("Founder verification failed. Please check the database permissions.");
+        console.error(error);
+        return;
+      }
+
+      if (!data) {
+        await supabase.auth.signOut();
+        showLogin("Access denied. This account is not registered as a Founder.");
+        return;
+      }
+
+      showDashboard(user.email);
+      await loadApplications();
+    }
+
+    async function loadApplications() {
+      $("dataMessage").textContent = "Loading applications...";
+      $("applicationRows").innerHTML = "";
+
+      const { data, error } = await supabase
+        .from("mosque_registration_requests")
+        .select(`
+          id,
+          mosque_name,
+          area,
+          representative_name,
+          representative_role,
+          contact_email,
+          status,
+          created_at
+        `)
+        .order("created_at", { ascending: false });
+
+      if (error) {
+        $("dataMessage").textContent =
+          "Could not load applications. Please check Founder RLS permissions.";
+        console.error(error);
+        return;
+      }
+
+      const applications = data || [];
+
+      $("totalCount").textContent = applications.length;
+      $("pendingCount").textContent =
+        applications.filter(x => x.status === "pending").length;
+      $("approvedCount").textContent =
+        applications.filter(x => x.status === "approved").length;
+      $("rejectedCount").textContent =
+        applications.filter(x => x.status === "rejected").length;
+
+      $("dataMessage").textContent = applications.length
+        ? applications.length + " application(s) found."
+        : "No mosque applications found.";
+
+      for (const app of applications) {
+        const tr = document.createElement("tr");
+
+        const values = [
+          app.mosque_name,
+          app.area,
+          app.representative_name,
+          app.representative_role,
+          app.contact_email,
+          app.status,
+          app.created_at
+            ? new Date(app.created_at).toLocaleDateString("en-IN")
+            : "—"
+        ];
+
+        for (let i = 0; i < values.length; i++) {
+          const td = document.createElement("td");
+
+          if (i === 5) {
+            const badge = document.createElement("span");
+            badge.className = "status " + String(app.status || "").toLowerCase();
+            badge.textContent = app.status || "unknown";
+            td.appendChild(badge);
+          } else {
+            td.textContent = values[i] ?? "—";
+          }
+
+          tr.appendChild(td);
+        }
+
+        $("applicationRows").appendChild(tr);
+      }
+    }
+
+    $("refreshButton").addEventListener("click", loadApplications);
+
+    $("logoutButton").addEventListener("click", async () => {
+      await supabase.auth.signOut();
+      showLogin("You have signed out.");
+    });
+
+    const { data: sessionData } = await supabase.auth.getSession();
+    if (sessionData.session) {
+      await verifyFounder(sessionData.session.user);
+    }
+  </script>
+</body>
+</html>
